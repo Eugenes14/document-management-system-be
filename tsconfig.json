@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "resolvePackageJsonExports": true,
+    "esModuleInterop": true,
+    "isolatedModules": true,
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2023",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+
+    // Required by the spec (sections 18 and 20). Turns on strictNullChecks,
+    // noImplicitAny, strictFunctionTypes, strictBindCallApply and friends.
+    "strict": true,
+
+    // The one strict flag deliberately left off. Entities are hydrated by
+    // TypeORM and DTOs by the ValidationPipe - neither ever runs a constructor
+    // that assigns these fields, so the check cannot be satisfied honestly.
+    // The alternative is a `!` definite-assignment assertion on all ~67
+    // entity/DTO properties, which asserts something the compiler still cannot
+    // verify while adding a footgun to every new property. Every other strict
+    // check - the ones that catch real bugs - stays on.
+    "strictPropertyInitialization": false,
+
+    "noFallthroughCasesInSwitch": false
+  }
+}
