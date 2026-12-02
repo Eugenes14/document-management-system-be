@@ -1,18 +1,18 @@
 # Document Management System (DMS) – Backend
 
-Backend API untuk aplikasi **Document Management System (DMS)** yang dikembangkan menggunakan NestJS. Aplikasi ini dirancang untuk membantu pengelolaan dokumen secara terstruktur, termasuk manajemen pengguna, hak akses, penyimpanan dokumen, dan pencarian dokumen berbasis AI.
+Backend API for a **Document Management System (DMS)** application built with NestJS. This application is designed to support structured document management, including user administration, access control, document storage, and AI-powered document search.
 
 ## Features
 
-- **Authentication & Authorization** – Login menggunakan JWT serta pengaturan role dan permission.
-- **User Management** – Pengelolaan pengguna dan status akun.
-- **Document Management** – Upload, pengelolaan, dan pembaruan dokumen beserta versinya.
-- **Document Access Control** – Pengaturan hak akses dokumen berdasarkan peran dan kewenangan pengguna.
-- **Audit Trail** – Pencatatan aktivitas pengguna.
-- **Document Expiration** – Pengelolaan masa berlaku dan pengingat dokumen.
-- **AI Document Summarization** – Membuat ringkasan isi dokumen menggunakan Ollama.
-- **Semantic Search** – Pencarian dokumen berdasarkan makna dan konteks menggunakan embedding dan Qdrant.
-- **Content Extraction** – Ekstraksi teks dari dokumen menggunakan Apache Tika.
+- **Authentication & Authorization** – JWT-based authentication with role and permission management.
+- **User Management** – User administration and account status management.
+- **Document Management** – Document uploading, management, and version control.
+- **Document Access Control** – Document access management based on user roles and permissions.
+- **Audit Trail** – Records and tracks user activities within the application.
+- **Document Expiration** – Manages document expiration dates and expiration reminders.
+- **AI Document Summarization** – Generates document summaries using Ollama.
+- **Semantic Search** – Searches documents based on meaning and context using embeddings and Qdrant.
+- **Content Extraction** – Extracts text from documents using Apache Tika.
 
 ## Technology Stack
 
@@ -22,7 +22,7 @@ Backend API untuk aplikasi **Document Management System (DMS)** yang dikembangka
 | TypeScript | Programming language |
 | PostgreSQL | Relational database |
 | TypeORM | Database ORM |
-| Ollama | Local AI model |
+| Ollama | Local AI model runtime |
 | Qdrant | Vector database |
 | Apache Tika | Document text extraction |
 | JWT | Authentication |
@@ -52,11 +52,11 @@ src/
 - PostgreSQL
 - Ollama (for AI features)
 - Qdrant (for semantic search)
-- Apache Tika (for document extraction)
+- Apache Tika (for document text extraction)
 
 ## Installation
 
-Clone repository:
+Clone the repository:
 
 ```bash
 git clone -b development https://github.com/Eugenes14/document-management-system-be.git
@@ -69,13 +69,13 @@ Install dependencies:
 bun install
 ```
 
-Create environment configuration:
+Create the environment configuration file:
 
 ```bash
 cp .env.example .env
 ```
 
-Configure the database and required service credentials in `.env`.
+Configure the database connection and required service credentials in the `.env` file.
 
 Run database migrations:
 
@@ -89,13 +89,13 @@ Run database seeding:
 bun db:seed
 ```
 
-Start development server:
+Start the development server:
 
 ```bash
 bun run start:dev
 ```
 
-Backend API:
+The backend API will be available at:
 
 ```text
 http://localhost:4000/api
@@ -103,11 +103,11 @@ http://localhost:4000/api
 
 ## AI Integration
 
-The backend includes AI-powered document processing:
+The backend provides AI-powered document processing capabilities:
 
 - Document summarization using a locally hosted Ollama model.
 - Semantic document search using vector embeddings.
-- Vector storage and similarity search using Qdrant.
+- Vector storage and similarity search powered by Qdrant.
 - Document text extraction using Apache Tika.
 
 AI services run separately and require their respective configurations.
@@ -116,12 +116,12 @@ AI services run separately and require their respective configurations.
 
 - JWT-based authentication.
 - Role-based and permission-based access control.
-- Document access restrictions.
-- Audit logging.
+- Document-level access restrictions.
+- User activity logging through the audit trail.
 - Environment variables for sensitive configuration.
 
-**Note:** This repository contains application source code only. Database credentials, environment secrets, and confidential document files should not be committed.
+**Note:** This repository contains application source code only. Database credentials, environment secrets, and confidential document files must not be committed to the repository.
 
 ## License
 
-This project is intended for portfolio and development purposes. Any use or distribution of the source code must respect applicable ownership and authorization requirements.
+This project is intended for portfolio and development purposes. Any use or distribution of the source code must comply with applicable ownership and authorization requirements.
